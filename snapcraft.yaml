@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/canonical/snapcraft/main/schema/snapcraft.json
+name: d2
+base: core24
+version: '0.7.1'
+summary: A modern diagram scripting language that turns text to diagrams
+description: |
+  D2 is a modern diagram scripting language that turns text to diagrams.
+
+grade: devel # must be 'stable' to release into candidate/stable channels
+confinement: strict
+
+apps:
+  d2:
+    command: bin/d2
+    plugs:
+      - home
+      - removable-media
+      - network # to fetch remote resources in d2 files
+
+parts:
+  d2:
+    plugin: go
+    source: https://github.com/terrastruct/d2.git
+    source-tag: v$CRAFT_PROJECT_VERSION
+    build-snaps:
+      - go
